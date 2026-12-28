@@ -67,7 +67,33 @@ export default function SettingsClient({
 			<div className="max-w-2xl">
 				<h2 className="text-xl font-heading mb-6">Store Settings</h2>
 				<form onSubmit={handleSaveSettings} className="space-y-6">
-					<FormSection title="Brand Assets" description="Logos and primary imagery.">
+					<FormSection
+						title="Brand Identity"
+						description="Store name and tagline shown across the site."
+					>
+						<Field label="Brand Name">
+							<Input
+								value={settingsForm.brandName || ''}
+								onChange={(e) =>
+									setSettingsForm((prev: any) => ({ ...prev, brandName: e.target.value }))
+								}
+								placeholder="South Asian Fashion"
+								className="rounded-none"
+							/>
+						</Field>
+						<Field label="Brand Tagline">
+							<Input
+								value={settingsForm.brandTagline || ''}
+								onChange={(e) =>
+									setSettingsForm((prev: any) => ({
+										...prev,
+										brandTagline: e.target.value,
+									}))
+								}
+								placeholder="Curated Luxury. Culturally Rooted."
+								className="rounded-none"
+							/>
+						</Field>
 						<Field label="Logo URL">
 							<Input
 								value={settingsForm.logoUrl || ''}
@@ -93,11 +119,43 @@ export default function SettingsClient({
 								className="rounded-none"
 							/>
 						</Field>
+						<Field label="WhatsApp Message">
+							<Input
+								value={settingsForm.whatsappMessage || ''}
+								onChange={(e) =>
+									setSettingsForm((prev: any) => ({
+										...prev,
+										whatsappMessage: e.target.value,
+									}))
+								}
+								placeholder="Hello, I would like to start a private fitting."
+								className="rounded-none"
+							/>
+						</Field>
+						<Field label="Contact Email">
+							<Input
+								value={settingsForm.contactEmail || ''}
+								onChange={(e) =>
+									setSettingsForm((prev: any) => ({ ...prev, contactEmail: e.target.value }))
+								}
+								placeholder="hello@southasianfashion.com"
+								className="rounded-none"
+							/>
+						</Field>
 						<Field label="Instagram URL">
 							<Input
 								value={settingsForm.instagramUrl || ''}
 								onChange={(e) =>
 									setSettingsForm((prev: any) => ({ ...prev, instagramUrl: e.target.value }))
+								}
+								className="rounded-none"
+							/>
+						</Field>
+						<Field label="Facebook URL">
+							<Input
+								value={settingsForm.facebookUrl || ''}
+								onChange={(e) =>
+									setSettingsForm((prev: any) => ({ ...prev, facebookUrl: e.target.value }))
 								}
 								className="rounded-none"
 							/>

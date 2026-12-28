@@ -11,11 +11,11 @@ import {
 	occasions,
 	productImages,
 	products,
-	settings,
 	sizeGuides,
 } from '@/db/schema'
 import { asRecord, enumValue } from './input-validators'
 import { requireAdmin } from './auth.server'
+import { getSiteSettingsRow } from '@/server/site-settings.server'
 
 const CRUD_TYPES = [
 	'products',
@@ -262,7 +262,7 @@ export const getAdminCrudDataFn = createServerFn({ method: 'GET' })
 			case 'discounts':
 				return withReferences(db.select().from(discounts).orderBy(desc(discounts.createdAt)))
 			case 'settings':
-				return withReferences(db.select().from(settings).limit(1))
+				return withReferences(getSiteSettingsRow().then((row) => (row ? [row] : [])))
 			default:
 				return withReferences(Promise.resolve([]))
 		}

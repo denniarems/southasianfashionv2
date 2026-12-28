@@ -7,12 +7,12 @@ import {
 	occasions,
 	productImages,
 	products,
-	settings,
 	sizeGuides,
 } from '@/db/schema'
 import { previewProductPrice, type ProductPricePreview } from '@/lib/discounts'
 import { DEFAULT_OCCASION_LINKS, type OccasionLink } from '@/lib/merchandising'
 import type { ProductRow } from './products.functions'
+import { getSiteSettingsRow } from './site-settings.server'
 
 function isMissingOccasionsTableError(error: unknown): boolean {
 	const message = error instanceof Error ? error.message : String(error)
@@ -97,13 +97,13 @@ async function getOccasionLinks(): Promise<OccasionLink[]> {
 
 async function getStoreShellData() {
 	const db = await getDb()
-	const [allCollections, [siteSettings], productCategories, productFacets, occasionLinks] =
+	const [allCollections, siteSettings, productCategories, productFacets, occasionLinks] =
 		await Promise.all([
 			db
 				.select()
 				.from(collections)
 				.orderBy(asc(collections.displayOrder), desc(collections.createdAt)),
-			db.select().from(settings).limit(1),
+			getSiteSettingsRow(),
 			getProductCategories(),
 			getProductFacets(),
 			getOccasionLinks(),
@@ -147,7 +147,7 @@ export const getHomePageDataFn = createServerFn({ method: 'GET' }).handler(async
 		allCollections,
 		featuredProducts,
 		newArrivalProducts,
-		[siteSettings],
+		siteSettings,
 		productCategories,
 		occasionLinks,
 	] = await Promise.all([
@@ -168,7 +168,7 @@ export const getHomePageDataFn = createServerFn({ method: 'GET' }).handler(async
 			.where(eq(products.isNew, true))
 			.orderBy(asc(products.displayOrder), desc(products.createdAt))
 			.limit(3),
-		db.select().from(settings).limit(1),
+		getSiteSettingsRow(),
 		getProductCategories(),
 		getOccasionLinks(),
 	])
